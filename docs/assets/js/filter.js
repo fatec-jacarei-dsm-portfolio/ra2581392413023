@@ -1,30 +1,24 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const filterButtons = document.querySelectorAll('.filter-btn');
-  const cardLinks = document.querySelectorAll('.portfolio-card-link');
+const buttons = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.card');
+const emptyMessage = document.querySelector('.empty-message');
 
-  filterButtons.forEach(btn => {
-    btn.addEventListener('click', () => {
- 
-      filterButtons.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+function applyFilter(selected) {
+  const filter = selected.dataset.filter;
+  let visible = 0;
 
-      const filter = (btn.dataset.filter || btn.getAttribute('data-filter') || '').toLowerCase().trim();
-
-      cardLinks.forEach(link => {
-
-        const linkCategoryRaw = (link.dataset.category || link.getAttribute('data-category') || '');
-  
-        const innerCard = link.querySelector('.portfolio-card');
-        const innerCategoryRaw = (innerCard?.dataset?.category || innerCard?.getAttribute('data-category') || '');
-
-        const category = (linkCategoryRaw || innerCategoryRaw).toLowerCase().trim();
-
-        if (filter === 'all' || category === filter) {
-          link.classList.remove('hidden');
-        } else {
-          link.classList.add('hidden');
-        }
-      });
-    });
+  buttons.forEach(button => {
+    const isSelected = button === selected;
+    button.classList.toggle('active', isSelected);
+    button.setAttribute('aria-pressed', isSelected);
   });
-});
+
+  cards.forEach(card => {
+    const matches = filter === 'all' || card.dataset.semester === filter;
+    card.classList.toggle('hidden', !matches);
+    if (matches) visible += 1;
+  });
+
+  emptyMessage.classList.toggle('hidden', visible > 0);
+}
+
+buttons.forEach(button => button.addEventListener('click', () => applyFilter(button)));

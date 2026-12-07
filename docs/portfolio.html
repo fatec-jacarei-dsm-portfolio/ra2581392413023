@@ -5,17 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Portfólio - Bruno Alves Pereira dos Santos</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    crossorigin="anonymous"
-    referrerpolicy="no-referrer"
-  />
   <link rel="stylesheet" href="assets/css/portfolio.css" />
-  <script src="assets/js/filter.js"></script>
+  <script src="assets/js/filter.js" defer></script>
 </head>
 <body>
 
@@ -27,8 +18,8 @@
         <a href="portfolio.html" class="active">Portfólio</a>
       </nav>
       <div class="socials">
-        <a href="https://github.com/bWSantos7" target="_blank"><i class="fa-brands fa-github"></i></a>
-        <a href="https://www.linkedin.com/in/brunoalvespereiradossantos2/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/bWSantos7" target="_blank" rel="noopener noreferrer" aria-label="GitHub de Bruno Alves"><svg class="svg-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+        <a href="https://www.linkedin.com/in/brunoalvespereiradossantos2/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Bruno Alves"><svg class="svg-icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path fill-rule="evenodd" d="M2 0h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2zm.5 6v7.5H5V6H2.5zm1.25-3.8a1.45 1.45 0 1 0 0 2.9 1.45 1.45 0 0 0 0-2.9zM6.5 6v7.5H9V9.6c0-1 .4-1.7 1.3-1.7s1.2.7 1.2 1.7v3.9H14V9c0-2-1-3.2-2.8-3.2-1.1 0-1.8.5-2.2 1.2V6H6.5z"/></svg></a>
       </div>
     </div>
   </header>
@@ -37,61 +28,176 @@
 
     <div class="page-header">
       <h1>Portfólio</h1>
-      <div class="portfolio-filters filters">
-        <button class="filter-btn active" data-filter="all">Todos</button>
-        <button class="filter-btn" data-filter="applications">Aplicações</button>
-        <button class="filter-btn" data-filter="web-design">Web Design</button>
-        <button class="filter-btn" data-filter="simple-development">Código simples</button>
+      <div class="filters" role="group" aria-label="Filtrar por semestre">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">Todos</button>
+        <button type="button" class="filter-btn" data-filter="1DSM" aria-pressed="false">1DSM</button>
+        <button type="button" class="filter-btn" data-filter="2DSM" aria-pressed="false">2DSM</button>
+        <button type="button" class="filter-btn" data-filter="3DSM" aria-pressed="false">3DSM</button>
+        <button type="button" class="filter-btn" data-filter="4DSM" aria-pressed="false">4DSM</button>
+        <button type="button" class="filter-btn" data-filter="5DSM" aria-pressed="false">5DSM</button>
+        <button type="button" class="filter-btn" data-filter="6DSM" aria-pressed="false">6DSM</button>
       </div>
     </div>
 
-    <div class="portfolio-grid grid">
-      <a href="https://njord-static.onrender.com/" class="portfolio-card-link card" target="_blank" data-category="applications">
-        <img src="assets/images/njord.png" alt="Njord">
-        <h3>Njord</h3>
-        <p>
-          Aplicação construída para o projeto LabWind, do CNPq. Permite usuários acompanhar a situação do
-          Lago de Furnas, gerar gráficos com dados capturados pelos sensores, emite alertas caso o lago
-          esteja muito agitado e perigoso.
-        </p>
-      </a>
+    <p class="empty-message hidden" role="status">Nenhum projeto cadastrado neste semestre.</p>
 
-      <a href="https://safetemp.onrender.com/" class="portfolio-card-link card" target="_blank" data-category="applications">
-        <img src="assets/images/safetemp.png" alt="SafeTemp">
-        <h3>SafeTemp</h3>
-        <p>
-          Sistema web e mobile desenvolvido para monitorar as estufas laboratoriais da instituição FATEC -
-          Jacareí. Seu uso é voltado para estudantes, gestores e professores que utilizam a estufa para
-          realizar experimentos, operações e estudos no geral.
-        </p>
-      </a>
+    <!--
+      Um <article class="card"> por ABP, em ordem de semestre.
+      data-semester (1DSM a 6DSM) é usado pelo filtro; imagem e link "Demo" são opcionais.
+    -->
+    <div class="grid">
+      <article class="card" data-semester="1DSM">
+        <img src="assets/images/innovatech.png" alt="Tela inicial do projeto Innovatech Labs">
+        <span class="badge">ABP 1DSM</span>
+        <h2>Innovatech Labs</h2>
+        <p>Plataforma de cursos para aprender a metodologia Scrum, com aulas por tópico e exemplos reais de uso.</p>
+        <div class="contribution">
+          <h3>Minha contribuição</h3>
+          <p>Cuidei do visual e da experiência de uso (UI/UX) da plataforma de cursos, incluindo a tela de conteúdo sobre o Scrum Framework.</p>
+        </div>
+        <ul class="chips" aria-label="Tecnologias">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Node.js</li>
+          <li>Express</li>
+          <li>PostgreSQL</li>
+          <li>Figma</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://github.com/bWSantos7/Innovatech" target="_blank" rel="noopener noreferrer" aria-label="Repositório do projeto Innovatech Labs">Repositório</a>
+          <a href="https://innovatech-1-5ahy.onrender.com/frontend/login.html" target="_blank" rel="noopener noreferrer" aria-label="Demo do projeto Innovatech Labs">Demo</a>
+        </div>
+      </article>
 
-      <a href="https://github.com/gjulianni/megasena/" class="portfolio-card-link card" target="_blank" data-category="simple-development">
-        <img src="assets/images/megasena.png" alt="Megasena">
-        <h3>Resultados da Megasena</h3>
-        <p>Web app simples que se conecta com a API da Caixa para mostrar os resultados mais recentes da Megasena, Timemania e Quina.</p>
-      </a>
+      <article class="card" data-semester="2DSM">
+        <img src="assets/images/ceres.png" alt="Tela inicial do projeto Ceres Vita">
+        <span class="badge">ABP 2DSM</span>
+        <h2>Ceres Vita</h2>
+        <p>Sistema web de controle nutricional para registrar alimentos ingeridos e calcular calorias.</p>
+        <div class="contribution">
+          <h3>Minha contribuição</h3>
+          <p>Atuei no UI/UX do Ceres Vita, cuidando da estética e da experiência de uso das telas.</p>
+        </div>
+        <ul class="chips" aria-label="Tecnologias">
+          <li>React</li>
+          <li>TypeScript</li>
+          <li>Node.js</li>
+          <li>PostgreSQL</li>
+          <li>Bootstrap</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://github.com/bWSantos7/Ceres-Vita" target="_blank" rel="noopener noreferrer" aria-label="Repositório do projeto Ceres Vita">Repositório</a>
+          <a href="https://ceres-vita.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Demo do projeto Ceres Vita">Demo</a>
+        </div>
+      </article>
 
-      <a href="https://ceres-vita.onrender.com/" class="portfolio-card-link card" target="_blank" data-category="applications">
-        <img src="assets/images/ceres.png" alt="Ceres Vita">
-        <h3>Ceres Vita</h3>
-        <p>Uma aplicação web que oferece um sistema de controle nutricional, permitindo ao usuário registrar alimentos ingeridos, calcular calorias, e muito mais.</p>
-      </a>
+      <article class="card" data-semester="3DSM">
+        <img src="assets/images/njord.png" alt="Tela inicial do projeto NJORD / LabWind">
+        <span class="badge">ABP 3DSM</span>
+        <h2>NJORD / LabWind</h2>
+        <p>Aplicação do projeto LabWind (CNPq) para acompanhar a situação do Lago de Furnas, com gráficos dos dados de sensores e alertas de lago agitado.</p>
+        <div class="contribution">
+          <h3>Minha contribuição</h3>
+          <p>Contribuí com a estética e a usabilidade (UI/UX) das interfaces do NJORD/LabWind.</p>
+        </div>
+        <ul class="chips" aria-label="Tecnologias">
+          <li>React</li>
+          <li>TypeScript</li>
+          <li>Node.js</li>
+          <li>Express</li>
+          <li>MongoDB</li>
+          <li>Tailwind CSS</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://github.com/bWSantos7/NJORD" target="_blank" rel="noopener noreferrer" aria-label="Repositório do projeto NJORD / LabWind">Repositório</a>
+          <a href="https://njord-static.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Demo do projeto NJORD / LabWind">Demo</a>
+        </div>
+      </article>
 
-      <a href="https://github.com/gjulianni/Innovatech/" class="portfolio-card-link card" target="_blank" data-category="applications">
-        <img src="assets/images/innovatech.png" alt="Scrum">
-        <h3>Website Scrum</h3>
-        <p>Aplicação web desenvolvida para usuários interessados em aprenderem sobre a metodologia SCRUM, contendo diversas aulas e explicações por tópico com exemplos reais de uso da metodologia.</p>
-      </a>
+      <article class="card" data-semester="4DSM">
+        <img src="assets/images/safetemp.png" alt="Tela inicial do projeto SafeTemp">
+        <span class="badge">ABP 4DSM</span>
+        <h2>SafeTemp</h2>
+        <p>Sistema web e mobile de monitoramento das estufas laboratoriais da Fatec Jacareí, voltado a estudantes, gestores e professores.</p>
+        <div class="contribution">
+          <h3>Minha contribuição</h3>
+          <p>Trabalhei no UI/UX do SafeTemp, com foco na apresentação visual e na facilidade de uso.</p>
+        </div>
+        <ul class="chips" aria-label="Tecnologias">
+          <li>React Native</li>
+          <li>Expo</li>
+          <li>Node.js</li>
+          <li>Express</li>
+          <li>Arduino</li>
+          <li>Python</li>
+          <li>Gemini</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://github.com/bWSantos7/SafeTemp" target="_blank" rel="noopener noreferrer" aria-label="Repositório do projeto SafeTemp">Repositório</a>
+          <a href="https://github.com/bWSantos7/st_ai_service" target="_blank" rel="noopener noreferrer" aria-label="Serviço de IA do projeto SafeTemp">Serviço de IA</a>
+          <a href="https://safetemp.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="Demo do projeto SafeTemp">Demo</a>
+        </div>
+      </article>
+
+      <article class="card" data-semester="5DSM">
+        <span class="badge">ABP 5DSM</span>
+        <h2>FieldVision</h2>
+        <p>Plataforma de análise de desempenho físico de atletas de futebol, com importação de planilhas Excel/CSV e dashboard.</p>
+        <div class="contribution">
+          <h3>Minha contribuição</h3>
+          <p>Contribuí com o design de interface e a experiência do usuário do FieldVision.</p>
+        </div>
+        <ul class="chips" aria-label="Tecnologias">
+          <li>React</li>
+          <li>TypeScript</li>
+          <li>Tailwind CSS</li>
+          <li>Recharts</li>
+          <li>Node.js</li>
+          <li>Express</li>
+          <li>PostgreSQL</li>
+          <li>Prisma</li>
+          <li>Docker</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://github.com/bWSantos7/FieldVision" target="_blank" rel="noopener noreferrer" aria-label="Repositório do projeto FieldVision">Repositório</a>
+        </div>
+      </article>
+
+      <article class="card" data-semester="6DSM">
+        <span class="badge">ABP 6DSM</span>
+        <h2>Chatbot PROCON</h2>
+        <p>Chatbot de atendimento do PROCON via WhatsApp, com árvore de decisão, painel administrativo e respostas orientativas geradas por LLM local.</p>
+        <div class="contribution">
+          <h3>Minha contribuição</h3>
+          <p>Cuidei do UI/UX do Chatbot PROCON e fiz a conexão do chatbot com a Meta (WhatsApp Cloud API).</p>
+        </div>
+        <ul class="chips" aria-label="Tecnologias">
+          <li>Node.js</li>
+          <li>TypeScript</li>
+          <li>Prisma</li>
+          <li>PostgreSQL</li>
+          <li>React</li>
+          <li>Vite</li>
+          <li>WhatsApp Cloud API</li>
+          <li>Ollama</li>
+          <li>Docker</li>
+        </ul>
+        <div class="card-links">
+          <a href="https://github.com/bWSantos7/chatbot-procon" target="_blank" rel="noopener noreferrer" aria-label="Repositório do projeto Chatbot PROCON">Repositório</a>
+        </div>
+      </article>
     </div>
 
   </main>
 
   <footer>
     <div class="container footer-inner">
-      <div class="contact-item"><i class="fa-solid fa-envelope"></i>brunowsantos15@gmail.com</div>
-      <div class="contact-item"><i class="fa-solid fa-phone"></i>+55 12 98848-6427</div>
-      <div class="contact-item"><i class="fa-solid fa-location-dot"></i>Jacareí - SP</div>
+      <div class="contact-item"><svg class="svg-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/></svg>Jacareí - SP</div>
+      <div class="footer-links">
+        <a class="contact-item" href="https://github.com/bWSantos7" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="contact-item" href="https://www.linkedin.com/in/brunoalvespereiradossantos2/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
     </div>
   </footer>
 
